@@ -106,20 +106,12 @@ _switch:
         case '&':
         case '/':
             return STATEMENT_GOES_ON;
-        // Insert a semicolon before `--` and `++`, but not before binary `+` or `-`.
-        // Insert before +/-{float}
+        // A `+` or `-` that starts a line is unary, the binary one ends the line above. `+=`, `-=` and
+        // the `->` of a lambda are neither.
         case '+':
-            advance(lexer);
-            if (lexer->lookahead == '+') {
-                return STATEMENT_ENDS;
-            }
-            return iswdigit(lexer->lookahead) ? STATEMENT_ENDS : STATEMENT_GOES_ON;
         case '-':
             advance(lexer);
-            if (lexer->lookahead == '-') {
-                return STATEMENT_ENDS;
-            }
-            return iswdigit(lexer->lookahead) ? STATEMENT_ENDS : STATEMENT_GOES_ON;
+            return lexer->lookahead == '=' || lexer->lookahead == '>' ? STATEMENT_GOES_ON : STATEMENT_ENDS;
         // Don't insert a semicolon before `!=`, but do insert one before a unary `!`.
         case '!':
             advance(lexer);

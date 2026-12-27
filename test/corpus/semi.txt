@@ -571,3 +571,69 @@ fun test() {
               (call_expression
                 (identifier)
                 (value_arguments)))))))))
+
+=========================================
+Plus and minus at the start of a line
+=========================================
+
+fun test() {
+    first()
+    -a
+    val b = a
+    +"second"
+    /* note */ - a
+    c = (a
+        + b
+        - third(a
+            + b))
+    val f = { d: Int
+        -> d }
+}
+
+---
+
+(source_file
+  (function_declaration
+    (identifier)
+    (function_value_parameters)
+    (function_body
+      (block
+        (call_expression
+          (identifier)
+          (value_arguments))
+        (unary_expression
+          (identifier))
+        (property_declaration
+          (variable_declaration
+            (identifier))
+          (identifier))
+        (unary_expression
+          (string_literal
+            (string_content)))
+        (block_comment)
+        (unary_expression
+          (identifier))
+        (assignment
+          (identifier)
+          (parenthesized_expression
+            (binary_expression
+              (binary_expression
+                (identifier)
+                (identifier))
+              (call_expression
+                (identifier)
+                (value_arguments
+                  (value_argument
+                    (binary_expression
+                      (identifier)
+                      (identifier))))))))
+        (property_declaration
+          (variable_declaration
+            (identifier))
+          (lambda_literal
+            (lambda_parameters
+              (variable_declaration
+                (identifier)
+                (user_type
+                  (identifier))))
+            (identifier)))))))
