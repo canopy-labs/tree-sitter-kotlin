@@ -88,6 +88,8 @@ module.exports = grammar({
     'finally',
     // used to check if we can parse a comment
     '$',
+    // nothing, before the `;` that ends a loop without a body: `while (next());`
+    $._empty_body,
   ],
 
   inline: $ => [
@@ -371,7 +373,7 @@ module.exports = grammar({
       'in',
       $.expression,
       ')',
-      optional(choice($.block, $.statement)),
+      choice($.block, $.statement, $._empty_body),
     )),
 
     while_statement: $ => prec.right(seq(
@@ -380,7 +382,7 @@ module.exports = grammar({
       '(',
       field('condition', $.expression),
       ')',
-      optional(choice($.block, $.statement, ';')),
+      choice($.block, $.statement, $._empty_body),
     )),
 
     do_while_statement: $ => prec.right(seq(

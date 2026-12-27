@@ -1,0 +1,224 @@
+=========================================
+Loop with its body on the next line
+=========================================
+
+fun test() {
+    for (i in list)
+        first(i)
+    while (a)
+        // note
+        /* note */ b = next()
+    for (i in list) // note
+        while (a)
+            if (b) first() else second()
+    outer@ for ((i, j) in list)
+        @Suppress("x") first(i)
+    while (a)
+    {
+        first()
+    }
+    do
+        first()
+    while (a)
+    run {
+        while (a)
+            first()
+        second()
+    }
+    when {
+        a -> while (b)
+            first()
+        else -> second()
+    }
+}
+
+---
+
+(source_file
+  (function_declaration
+    (identifier)
+    (function_value_parameters)
+    (function_body
+      (block
+        (for_statement
+          (variable_declaration
+            (identifier))
+          (identifier)
+          (call_expression
+            (identifier)
+            (value_arguments
+              (value_argument
+                (identifier)))))
+        (while_statement
+          (identifier)
+          (line_comment)
+          (block_comment)
+          (assignment
+            (identifier)
+            (call_expression
+              (identifier)
+              (value_arguments))))
+        (for_statement
+          (variable_declaration
+            (identifier))
+          (identifier)
+          (line_comment)
+          (while_statement
+            (identifier)
+            (if_expression
+              (identifier)
+              (call_expression
+                (identifier)
+                (value_arguments))
+              (call_expression
+                (identifier)
+                (value_arguments)))))
+        (for_statement
+          (label)
+          (multi_variable_declaration
+            (variable_declaration
+              (identifier))
+            (variable_declaration
+              (identifier)))
+          (identifier)
+          (annotated_expression
+            (annotation
+              (constructor_invocation
+                (user_type
+                  (identifier))
+                (value_arguments
+                  (value_argument
+                    (string_literal
+                      (string_content))))))
+            (call_expression
+              (identifier)
+              (value_arguments
+                (value_argument
+                  (identifier))))))
+        (while_statement
+          (identifier)
+          (block
+            (call_expression
+              (identifier)
+              (value_arguments))))
+        (do_while_statement
+          (call_expression
+            (identifier)
+            (value_arguments))
+          (identifier))
+        (call_expression
+          (identifier)
+          (annotated_lambda
+            (lambda_literal
+              (while_statement
+                (identifier)
+                (call_expression
+                  (identifier)
+                  (value_arguments)))
+              (call_expression
+                (identifier)
+                (value_arguments)))))
+        (when_expression
+          (when_entry
+            (identifier)
+            (while_statement
+              (identifier)
+              (call_expression
+                (identifier)
+                (value_arguments))))
+          (when_entry
+            (call_expression
+              (identifier)
+              (value_arguments))))))))
+
+=========================================
+Loop without a body
+=========================================
+
+fun test() {
+    while (next());
+    first()
+    while (next()); second()
+    while (next())
+    ;
+    for (i in list) /* note */ ; // note
+    { third() }
+    when {
+        a -> while (next());
+        else -> for (i in list) ;
+    }
+    while (a) { }
+    for (i in list) {
+    }
+    do while (next())
+    run { while (next()); }
+}
+
+---
+
+(source_file
+  (function_declaration
+    (identifier)
+    (function_value_parameters)
+    (function_body
+      (block
+        (while_statement
+          (call_expression
+            (identifier)
+            (value_arguments)))
+        (call_expression
+          (identifier)
+          (value_arguments))
+        (while_statement
+          (call_expression
+            (identifier)
+            (value_arguments)))
+        (call_expression
+          (identifier)
+          (value_arguments))
+        (while_statement
+          (call_expression
+            (identifier)
+            (value_arguments)))
+        (for_statement
+          (variable_declaration
+            (identifier))
+          (identifier)
+          (block_comment))
+        (line_comment)
+        (lambda_literal
+          (call_expression
+            (identifier)
+            (value_arguments)))
+        (when_expression
+          (when_entry
+            (identifier)
+            (while_statement
+              (call_expression
+                (identifier)
+                (value_arguments))))
+          (when_entry
+            (for_statement
+              (variable_declaration
+                (identifier))
+              (identifier))))
+        (while_statement
+          (identifier)
+          (block))
+        (for_statement
+          (variable_declaration
+            (identifier))
+          (identifier)
+          (block))
+        (do_while_statement
+          (call_expression
+            (identifier)
+            (value_arguments)))
+        (call_expression
+          (identifier)
+          (annotated_lambda
+            (lambda_literal
+              (while_statement
+                (call_expression
+                  (identifier)
+                  (value_arguments))))))))))

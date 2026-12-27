@@ -18,6 +18,7 @@ enum TokenType {
     CATCH,
     FINALLY,
     DOLLAR,
+    EMPTY_BODY,
 };
 
 #define MAX_WORD_SIZE 16
@@ -408,6 +409,13 @@ bool tree_sitter_kotlin_external_scanner_scan(void *payload, TSLexer *lexer, con
 
     while (iswspace(lexer->lookahead)) {
         skip(lexer);
+    }
+
+    // The `;` itself is left for the semicolon after the loop. In error recovery every symbol is valid.
+    if (valid_symbols[EMPTY_BODY] && !valid_symbols[SEMI] && lexer->lookahead == ';') {
+        lexer->result_symbol = EMPTY_BODY;
+        lexer->mark_end(lexer);
+        return true;
     }
 
     if (valid_symbols[NOT_IS]) {
