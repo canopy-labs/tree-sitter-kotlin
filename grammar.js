@@ -676,7 +676,10 @@ module.exports = grammar({
       ),
     )),
 
-    annotated_expression: $ => seq($.annotation, $.expression),
+    annotated_expression: $ => seq(
+      $.annotation,
+      choice($.expression, $.for_statement, $.while_statement, $.do_while_statement),
+    ),
 
     labeled_expression: $ => seq($.label, $.expression),
 

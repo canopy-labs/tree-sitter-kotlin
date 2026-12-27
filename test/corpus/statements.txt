@@ -339,3 +339,119 @@ fun test() {
             (call_expression
               (identifier)
               (value_arguments))))))))
+
+=========================================
+Annotation before a loop
+=========================================
+
+fun test() {
+    @Suppress("x") for (i in list) first(i)
+    @Suppress while (a)
+        first()
+    @Suppress("x")
+    outer@ for (i in list)
+        second(i)
+    outer@ @Suppress("x") while (a) second()
+    @Suppress do { first() } while (a)
+    if (a) @Suppress("x") while (b) first() else second()
+}
+
+---
+
+(source_file
+  (function_declaration
+    (identifier)
+    (function_value_parameters)
+    (function_body
+      (block
+        (annotated_expression
+          (annotation
+            (constructor_invocation
+              (user_type
+                (identifier))
+              (value_arguments
+                (value_argument
+                  (string_literal
+                    (string_content))))))
+          (for_statement
+            (variable_declaration
+              (identifier))
+            (identifier)
+            (call_expression
+              (identifier)
+              (value_arguments
+                (value_argument
+                  (identifier))))))
+        (annotated_expression
+          (annotation
+            (user_type
+              (identifier)))
+          (while_statement
+            (identifier)
+            (call_expression
+              (identifier)
+              (value_arguments))))
+        (annotated_expression
+          (annotation
+            (constructor_invocation
+              (user_type
+                (identifier))
+              (value_arguments
+                (value_argument
+                  (string_literal
+                    (string_content))))))
+          (for_statement
+            (label)
+            (variable_declaration
+              (identifier))
+            (identifier)
+            (call_expression
+              (identifier)
+              (value_arguments
+                (value_argument
+                  (identifier))))))
+        (labeled_expression
+          (label)
+          (annotated_expression
+            (annotation
+              (constructor_invocation
+                (user_type
+                  (identifier))
+                (value_arguments
+                  (value_argument
+                    (string_literal
+                      (string_content))))))
+            (while_statement
+              (identifier)
+              (call_expression
+                (identifier)
+                (value_arguments)))))
+        (annotated_expression
+          (annotation
+            (user_type
+              (identifier)))
+          (do_while_statement
+            (block
+              (call_expression
+                (identifier)
+                (value_arguments)))
+            (identifier)))
+        (if_expression
+          (identifier)
+          (annotated_expression
+            (annotation
+              (constructor_invocation
+                (user_type
+                  (identifier))
+                (value_arguments
+                  (value_argument
+                    (string_literal
+                      (string_content))))))
+            (while_statement
+              (identifier)
+              (call_expression
+                (identifier)
+                (value_arguments))))
+          (call_expression
+            (identifier)
+            (value_arguments)))))))
