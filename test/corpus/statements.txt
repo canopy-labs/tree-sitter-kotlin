@@ -222,3 +222,120 @@ fun test() {
                 (call_expression
                   (identifier)
                   (value_arguments))))))))))
+
+=========================================
+Loop as a branch of an if
+=========================================
+
+fun test() {
+    if (a) for (i in list) first(i)
+    if (a) first() else while (b) second()
+    if (a) do first() while (b) else second()
+    if (a)
+        outer@ for (i in list)
+            first(i)
+    else if (b)
+        while (c)
+            second()
+    else
+        do {
+            third()
+        } while (c)
+    if (a) while (b) if (c) first() else second()
+    if (a) while (next());
+    val d = if (a) first() else second()
+}
+
+---
+
+(source_file
+  (function_declaration
+    (identifier)
+    (function_value_parameters)
+    (function_body
+      (block
+        (if_expression
+          (identifier)
+          (for_statement
+            (variable_declaration
+              (identifier))
+            (identifier)
+            (call_expression
+              (identifier)
+              (value_arguments
+                (value_argument
+                  (identifier))))))
+        (if_expression
+          (identifier)
+          (call_expression
+            (identifier)
+            (value_arguments))
+          (while_statement
+            (identifier)
+            (call_expression
+              (identifier)
+              (value_arguments))))
+        (if_expression
+          (identifier)
+          (do_while_statement
+            (call_expression
+              (identifier)
+              (value_arguments))
+            (identifier))
+          (call_expression
+            (identifier)
+            (value_arguments)))
+        (if_expression
+          (identifier)
+          (for_statement
+            (label)
+            (variable_declaration
+              (identifier))
+            (identifier)
+            (call_expression
+              (identifier)
+              (value_arguments
+                (value_argument
+                  (identifier)))))
+          (if_expression
+            (identifier)
+            (while_statement
+              (identifier)
+              (call_expression
+                (identifier)
+                (value_arguments)))
+            (do_while_statement
+              (block
+                (call_expression
+                  (identifier)
+                  (value_arguments)))
+              (identifier))))
+        (if_expression
+          (identifier)
+          (while_statement
+            (identifier)
+            (if_expression
+              (identifier)
+              (call_expression
+                (identifier)
+                (value_arguments))
+              (call_expression
+                (identifier)
+                (value_arguments)))))
+        (if_expression
+          (identifier)
+          (while_statement
+            (call_expression
+              (identifier)
+              (value_arguments))))
+        (property_declaration
+          (variable_declaration
+            (identifier))
+          (if_expression
+            (identifier)
+            (call_expression
+              (identifier)
+              (value_arguments))
+            (call_expression
+              (identifier)
+              (value_arguments))))))))

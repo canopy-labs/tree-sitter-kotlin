@@ -93,6 +93,7 @@ module.exports = grammar({
   ],
 
   inline: $ => [
+    $._controlled_body,
     $._statements,
     $._identifier,
   ],
@@ -373,7 +374,7 @@ module.exports = grammar({
       'in',
       $.expression,
       ')',
-      choice($.block, $.statement, $._empty_body),
+      choice($._controlled_body, $._empty_body),
     )),
 
     while_statement: $ => prec.right(seq(
@@ -382,13 +383,13 @@ module.exports = grammar({
       '(',
       field('condition', $.expression),
       ')',
-      choice($.block, $.statement, $._empty_body),
+      choice($._controlled_body, $._empty_body),
     )),
 
     do_while_statement: $ => prec.right(seq(
       optional($.label),
       'do',
-      optional(choice($.block, $.statement, ';')),
+      optional(choice($._controlled_body, ';')),
       'while',
       '(',
       field('condition', $.expression),
@@ -806,27 +807,29 @@ module.exports = grammar({
       field('condition', $.expression),
       ')',
       choice(
-        $.block,
-        $.expression,
-        $.assignment,
+        $._controlled_body,
         ';',
         seq(
-          optional(choice(
-            $.block,
-            $.expression,
-            $.assignment,
-          )),
+          optional($._controlled_body),
           optional(';'),
           'else',
           choice(
-            $.block,
-            $.expression,
-            $.assignment,
+            $._controlled_body,
             ';',
           ),
         ),
       ),
     )),
+
+    // What an `if`, an `else` or a loop controls. The compiler takes no declaration here.
+    _controlled_body: $ => choice(
+      $.block,
+      $.expression,
+      $.assignment,
+      $.for_statement,
+      $.while_statement,
+      $.do_while_statement,
+    ),
 
     parenthesized_expression: $ => seq('(', $.expression, ')'),
 
