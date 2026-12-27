@@ -83,6 +83,9 @@ module.exports = grammar({
     'constructor',
     'get',
     'set',
+    // used to check if a `catch` or `finally` on a new line goes on with a `try`
+    'catch',
+    'finally',
     // used to check if we can parse a comment
     '$',
   ],

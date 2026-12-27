@@ -306,3 +306,268 @@ fun test() {
               (identifier)
               (identifier))
             (identifier)))))))
+
+=========================================
+Statement after a block comment at the start of a line
+=========================================
+
+fun test() {
+    first()
+    /* note */ second()
+    /** note */ /* note */ third()
+    if (a) first()
+    /* note */ if (b) second() else third()
+    return
+    /* note */ first()
+}
+
+val a = 1
+/* note */ val b = 2
+
+class C {
+    fun first() {}
+    /* note */ fun second() {}
+}
+
+---
+
+(source_file
+  (function_declaration
+    (identifier)
+    (function_value_parameters)
+    (function_body
+      (block
+        (call_expression
+          (identifier)
+          (value_arguments))
+        (block_comment)
+        (call_expression
+          (identifier)
+          (value_arguments))
+        (block_comment)
+        (block_comment)
+        (call_expression
+          (identifier)
+          (value_arguments))
+        (if_expression
+          (identifier)
+          (call_expression
+            (identifier)
+            (value_arguments)))
+        (block_comment)
+        (if_expression
+          (identifier)
+          (call_expression
+            (identifier)
+            (value_arguments))
+          (call_expression
+            (identifier)
+            (value_arguments)))
+        (return_expression)
+        (block_comment)
+        (call_expression
+          (identifier)
+          (value_arguments)))))
+  (property_declaration
+    (variable_declaration
+      (identifier))
+    (number_literal))
+  (block_comment)
+  (property_declaration
+    (variable_declaration
+      (identifier))
+    (number_literal))
+  (class_declaration
+    (identifier)
+    (class_body
+      (function_declaration
+        (identifier)
+        (function_value_parameters)
+        (function_body
+          (block)))
+      (block_comment)
+      (function_declaration
+        (identifier)
+        (function_value_parameters)
+        (function_body
+          (block))))))
+
+=========================================
+Expression that goes on after a block comment
+=========================================
+
+fun test() {
+    first
+        /* note */ .second()
+    val a = b
+        /* note */ ?: c
+        /* note */ && d
+    if (e) first()
+    /* note */ else second()
+    val f = b /* note
+    note */ + c
+    val g = (b
+        /* note */ + c)
+}
+
+class C
+/* note */ constructor() {
+    val a: Int
+        /* note */ get() = 1
+}
+
+---
+
+(source_file
+  (function_declaration
+    (identifier)
+    (function_value_parameters)
+    (function_body
+      (block
+        (call_expression
+          (navigation_expression
+            (identifier)
+            (block_comment)
+            (identifier))
+          (value_arguments))
+        (property_declaration
+          (variable_declaration
+            (identifier))
+          (binary_expression
+            (binary_expression
+              (identifier)
+              (block_comment)
+              (identifier))
+            (block_comment)
+            (identifier)))
+        (if_expression
+          (identifier)
+          (call_expression
+            (identifier)
+            (value_arguments))
+          (block_comment)
+          (call_expression
+            (identifier)
+            (value_arguments)))
+        (property_declaration
+          (variable_declaration
+            (identifier))
+          (binary_expression
+            (identifier)
+            (block_comment)
+            (identifier)))
+        (property_declaration
+          (variable_declaration
+            (identifier))
+          (parenthesized_expression
+            (binary_expression
+              (identifier)
+              (block_comment)
+              (identifier)))))))
+  (class_declaration
+    (identifier)
+    (block_comment)
+    (primary_constructor
+      (class_parameters))
+    (class_body
+      (property_declaration
+        (variable_declaration
+          (identifier)
+          (user_type
+            (identifier)))
+        (block_comment)
+        (getter
+          (function_body
+            (number_literal)))))))
+
+=========================================
+Catch and finally on a new line
+=========================================
+
+fun test() {
+    try {
+        first()
+    }
+    catch (e: A) {
+    }
+    catch (e: B) {
+    }
+    /* note */ catch (e: C) {
+    }
+    /* note */ finally {
+    }
+    try {
+        first()
+    } catch (e: A) {
+    }
+    finally {
+    }
+    first()
+    catch(a)
+    first()
+    /* note */ finally { second() }
+}
+
+---
+
+(source_file
+  (function_declaration
+    (identifier)
+    (function_value_parameters)
+    (function_body
+      (block
+        (try_expression
+          (block
+            (call_expression
+              (identifier)
+              (value_arguments)))
+          (catch_block
+            (identifier)
+            (user_type
+              (identifier))
+            (block))
+          (catch_block
+            (identifier)
+            (user_type
+              (identifier))
+            (block))
+          (block_comment)
+          (catch_block
+            (identifier)
+            (user_type
+              (identifier))
+            (block))
+          (block_comment)
+          (finally_block
+            (block)))
+        (try_expression
+          (block
+            (call_expression
+              (identifier)
+              (value_arguments)))
+          (catch_block
+            (identifier)
+            (user_type
+              (identifier))
+            (block))
+          (finally_block
+            (block)))
+        (call_expression
+          (identifier)
+          (value_arguments))
+        (call_expression
+          (identifier)
+          (value_arguments
+            (value_argument
+              (identifier))))
+        (call_expression
+          (identifier)
+          (value_arguments))
+        (block_comment)
+        (call_expression
+          (identifier)
+          (annotated_lambda
+            (lambda_literal
+              (call_expression
+                (identifier)
+                (value_arguments)))))))))

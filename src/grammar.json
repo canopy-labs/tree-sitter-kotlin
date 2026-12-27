@@ -6426,6 +6426,14 @@
     },
     {
       "type": "STRING",
+      "value": "catch"
+    },
+    {
+      "type": "STRING",
+      "value": "finally"
+    },
+    {
+      "type": "STRING",
       "value": "$"
     }
   ],
