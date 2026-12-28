@@ -374,7 +374,7 @@ module.exports = grammar({
       'in',
       $.expression,
       ')',
-      choice($._controlled_body, $._empty_body),
+      choice(field('body', $._controlled_body), $._empty_body),
     )),
 
     while_statement: $ => prec.right(seq(
@@ -383,13 +383,13 @@ module.exports = grammar({
       '(',
       field('condition', $.expression),
       ')',
-      choice($._controlled_body, $._empty_body),
+      choice(field('body', $._controlled_body), $._empty_body),
     )),
 
     do_while_statement: $ => prec.right(seq(
       optional($.label),
       'do',
-      optional(choice($._controlled_body, ';')),
+      optional(choice(field('body', $._controlled_body), ';')),
       'while',
       '(',
       field('condition', $.expression),
@@ -810,14 +810,14 @@ module.exports = grammar({
       field('condition', $.expression),
       ')',
       choice(
-        $._controlled_body,
+        field('consequence', $._controlled_body),
         ';',
         seq(
-          optional($._controlled_body),
+          optional(field('consequence', $._controlled_body)),
           optional(';'),
           'else',
           choice(
-            $._controlled_body,
+            field('alternative', $._controlled_body),
             ';',
           ),
         ),
@@ -867,7 +867,7 @@ module.exports = grammar({
         'else',
       ),
       '->',
-      choice($.block, $.statement),
+      field('body', choice($.block, $.statement)),
       optional($._semi),
     ),
 

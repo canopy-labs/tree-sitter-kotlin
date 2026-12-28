@@ -455,3 +455,42 @@ fun test() {
           (call_expression
             (identifier)
             (value_arguments)))))))
+
+=========================================
+Fields of branches and bodies
+=========================================
+
+fun test() {
+    if (a) /* note */ b else /* note */ { c }
+    if (a) else c
+    when { a -> /* note */ b }
+    while (a) /* note */ b
+}
+
+---
+
+(source_file
+  (function_declaration
+    name: (identifier)
+    (function_value_parameters)
+    (function_body
+      (block
+        (if_expression
+          condition: (identifier)
+          (block_comment)
+          consequence: (identifier)
+          (block_comment)
+          alternative: (block
+            (identifier)))
+        (if_expression
+          condition: (identifier)
+          alternative: (identifier))
+        (when_expression
+          (when_entry
+            condition: (identifier)
+            (block_comment)
+            body: (identifier)))
+        (while_statement
+          condition: (identifier)
+          (block_comment)
+          body: (identifier))))))
